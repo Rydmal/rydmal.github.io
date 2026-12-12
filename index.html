@@ -5,18 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Сайт-визитка — краткая информация обо мне и моих услугах">
     <title>Иван Иванов — Веб-разработчик</title>
+
+    <!-- Favicon (inline SVG — не требует отдельного файла) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23667eea'/%3E%3Cstop offset='1' stop-color='%23764ba2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='bold' fill='white' text-anchor='middle'%3EИИ%3C/text%3E%3C/svg%3E">
+
     <style>
+        /* ==================== ПЕРЕМЕННЫЕ ТЕМ ==================== */
+        :root {
+            --bg: #f9f9f9;
+            --bg-alt: #ffffff;
+            --text: #333333;
+            --text-muted: #555555;
+            --text-soft: #666666;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: rgba(0, 0, 0, 0.15);
+            --nav-bg: #ffffff;
+            --nav-shadow: rgba(0, 0, 0, 0.1);
+            --border: #e0e0e0;
+            --input-bg: #ffffff;
+            --footer-bg: #222222;
+            --footer-text: #aaaaaa;
+            --primary: #667eea;
+            --primary-dark: #764ba2;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        html[data-theme="dark"] {
+            --bg: #121212;
+            --bg-alt: #1a1a1a;
+            --text: #f0f0f0;
+            --text-muted: #b8b8b8;
+            --text-soft: #a0a0a0;
+            --card-bg: #1e1e1e;
+            --card-shadow: rgba(0, 0, 0, 0.5);
+            --card-shadow-hover: rgba(102, 126, 234, 0.25);
+            --nav-bg: #1a1a1a;
+            --nav-shadow: rgba(0, 0, 0, 0.5);
+            --border: #333333;
+            --input-bg: #262626;
+            --footer-bg: #0a0a0a;
+            --footer-text: #888888;
+        }
+
+        /* ==================== БАЗОВЫЕ СТИЛИ ==================== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px; /* компенсация sticky-навигации */
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: #f9f9f9;
+            color: var(--text);
+            background: var(--bg);
+            transition: background 0.4s ease, color 0.4s ease;
         }
 
         .container {
@@ -25,9 +74,9 @@
             padding: 0 20px;
         }
 
-        /* Шапка */
+        /* ==================== ШАПКА ==================== */
         header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--gradient);
             color: #fff;
             padding: 80px 0 60px;
             text-align: center;
@@ -43,7 +92,7 @@
             align-items: center;
             justify-content: center;
             font-size: 60px;
-            color: #764ba2;
+            color: var(--primary-dark);
             border: 5px solid rgba(255, 255, 255, 0.3);
         }
 
@@ -57,13 +106,14 @@
             opacity: 0.9;
         }
 
-        /* Навигация */
+        /* ==================== НАВИГАЦИЯ ==================== */
         nav {
-            background: #fff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background: var(--nav-bg);
+            box-shadow: 0 2px 10px var(--nav-shadow);
             position: sticky;
             top: 0;
             z-index: 100;
+            transition: background 0.4s ease, box-shadow 0.4s ease;
         }
 
         nav ul {
@@ -71,36 +121,61 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         nav ul li a {
             display: block;
             padding: 18px 25px;
-            color: #333;
+            color: var(--text);
             text-decoration: none;
             font-weight: 500;
             transition: all 0.3s;
         }
 
-        nav ul li a:hover {
-            background: #667eea;
+        nav ul li a:hover,
+        nav ul li a:focus-visible {
+            background: var(--primary);
             color: #fff;
         }
 
-        /* Секции */
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin: 8px 15px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        /* ==================== СЕКЦИИ ==================== */
         section {
             padding: 60px 0;
         }
 
         section:nth-child(even) {
-            background: #fff;
+            background: var(--bg-alt);
+            transition: background 0.4s ease;
         }
 
         h2 {
             font-size: 2rem;
             margin-bottom: 30px;
             text-align: center;
-            color: #333;
+            color: var(--text);
             position: relative;
         }
 
@@ -109,20 +184,49 @@
             display: block;
             width: 60px;
             height: 4px;
-            background: #667eea;
+            background: var(--primary);
             margin: 10px auto 0;
             border-radius: 2px;
         }
 
+        /* ==================== АНИМАЦИИ ПРИ СКРОЛЛЕ ==================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Каскадное появление для карточек */
+        .reveal.delay-1 { transition-delay: 0.1s; }
+        .reveal.delay-2 { transition-delay: 0.2s; }
+        .reveal.delay-3 { transition-delay: 0.3s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* ==================== ОБО МНЕ ==================== */
         .about-text {
             max-width: 700px;
             margin: 0 auto;
             text-align: center;
             font-size: 1.1rem;
-            color: #555;
+            color: var(--text-muted);
         }
 
-        /* Услуги */
+        /* ==================== УСЛУГИ ==================== */
         .services {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -131,17 +235,17 @@
         }
 
         .service-card {
-            background: #fff;
+            background: var(--card-bg);
             padding: 30px;
             border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 5px 20px var(--card-shadow);
             text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.4s ease;
         }
 
         .service-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 10px 30px var(--card-shadow-hover);
         }
 
         .service-card .icon {
@@ -151,15 +255,117 @@
 
         .service-card h3 {
             margin-bottom: 10px;
-            color: #764ba2;
+            color: var(--primary-dark);
         }
 
         .service-card p {
-            color: #666;
+            color: var(--text-soft);
             font-size: 0.95rem;
         }
 
-        /* Контакты */
+        html[data-theme="dark"] .service-card h3 {
+            color: #9d8ef0;
+        }
+
+        /* ==================== ФОРМА ОБРАТНОЙ СВЯЗИ ==================== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--input-bg);
+            color: var(--text);
+            transition: border-color 0.3s, background 0.4s ease, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            padding: 14px 30px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Сообщение о статусе отправки */
+        .form-status {
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(76, 175, 80, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(244, 67, 54, 0.15);
+            color: #c62828;
+            border: 1px solid rgba(244, 67, 54, 0.4);
+        }
+
+        html[data-theme="dark"] .form-status.success { color: #81c784; }
+        html[data-theme="dark"] .form-status.error   { color: #e57373; }
+
+        /* ==================== КОНТАКТЫ ==================== */
         .contacts {
             display: flex;
             justify-content: center;
@@ -179,40 +385,43 @@
         }
 
         .contact-item a {
-            color: #667eea;
+            color: var(--primary);
             text-decoration: none;
             font-size: 1.1rem;
             transition: color 0.3s;
         }
 
         .contact-item a:hover {
-            color: #764ba2;
+            color: var(--primary-dark);
             text-decoration: underline;
         }
 
-        /* Подвал */
+        html[data-theme="dark"] .contact-item a { color: #9d8ef0; }
+        html[data-theme="dark"] .contact-item a:hover { color: #b8abf5; }
+
+        /* ==================== ПОДВАЛ ==================== */
         footer {
-            background: #222;
-            color: #aaa;
+            background: var(--footer-bg);
+            color: var(--footer-text);
             text-align: center;
             padding: 30px 0;
             font-size: 0.9rem;
+            transition: background 0.4s ease;
         }
 
-        /* Адаптивность */
+        /* ==================== АДАПТИВНОСТЬ ==================== */
         @media (max-width: 600px) {
-            header h1 {
-                font-size: 1.8rem;
-            }
-            header p {
-                font-size: 1rem;
-            }
-            h2 {
-                font-size: 1.6rem;
-            }
+            header h1 { font-size: 1.8rem; }
+            header p  { font-size: 1rem; }
+            h2        { font-size: 1.6rem; }
             nav ul li a {
                 padding: 12px 15px;
                 font-size: 0.9rem;
+            }
+            .theme-toggle {
+                width: 38px;
+                height: 38px;
+                margin: 6px 10px;
             }
         }
     </style>
@@ -233,15 +442,20 @@
         <ul>
             <li><a href="#about">Обо мне</a></li>
             <li><a href="#services">Услуги</a></li>
-            <li><a href="#contacts">Контакты</a></li>
+            <li><a href="#contact">Связаться</a></li>
+            <li>
+                <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+                    🌙
+                </button>
+            </li>
         </ul>
     </nav>
 
     <!-- Обо мне -->
     <section id="about">
         <div class="container">
-            <h2>Обо мне</h2>
-            <p class="about-text">
+            <h2 class="reveal">Обо мне</h2>
+            <p class="about-text reveal delay-1">
                 Привет! Я веб-разработчик с опытом создания современных сайтов и веб-приложений.
                 Специализируюсь на HTML, CSS, JavaScript и React. Помогаю бизнесу и частным
                 клиентам превращать идеи в качественные цифровые продукты.
@@ -252,19 +466,19 @@
     <!-- Услуги -->
     <section id="services">
         <div class="container">
-            <h2>Услуги</h2>
+            <h2 class="reveal">Услуги</h2>
             <div class="services">
-                <div class="service-card">
+                <div class="service-card reveal delay-1">
                     <div class="icon">🌐</div>
                     <h3>Создание сайтов</h3>
                     <p>Разработка лендингов, сайтов-визиток и корпоративных сайтов под ключ.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card reveal delay-2">
                     <div class="icon">⚙️</div>
                     <h3>Веб-приложения</h3>
                     <p>Создание интерактивных веб-приложений на современном стеке технологий.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card reveal delay-3">
                     <div class="icon">🎨</div>
                     <h3>UI/UX дизайн</h3>
                     <p>Проектирование удобных и привлекательных интерфейсов для ваших продуктов.</p>
@@ -273,11 +487,29 @@
         </div>
     </section>
 
-    <!-- Контакты -->
-    <section id="contacts">
+    <!-- Форма обратной связи -->
+    <section id="contact">
         <div class="container">
-            <h2>Контакты</h2>
-            <div class="contacts">
+            <h2 class="reveal">Связаться со мной</h2>
+            <form class="contact-form reveal delay-1" id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" placeholder="Иван" required minlength="2">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" placeholder="Опишите вашу задачу..." required minlength="10"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Отправить сообщение</button>
+                <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+
+            <!-- Контакты -->
+            <div class="contacts reveal delay-2">
                 <div class="contact-item">
                     <div class="icon">📧</div>
                     <a href="mailto:ivan@example.com">ivan@example.com</a>
@@ -300,6 +532,123 @@
             <p>&copy; 2024 Иван Иванов. Все права защищены.</p>
         </div>
     </footer>
+
+    <script>
+        /* ==================== ТЁМНАЯ ТЕМА ==================== */
+        (function initTheme() {
+            const root = document.documentElement;
+            const toggleBtn = document.getElementById('themeToggle');
+
+            // Приоритет: сохранённая тема → системная настройка → светлая
+            const saved = localStorage.getItem('theme');
+            const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = saved || (systemDark ? 'dark' : 'light');
+
+            applyTheme(initialTheme);
+
+            toggleBtn.addEventListener('click', () => {
+                const current = root.getAttribute('data-theme');
+                applyTheme(current === 'dark' ? 'light' : 'dark');
+            });
+
+            function applyTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+                toggleBtn.setAttribute('aria-label',
+                    theme === 'dark' ? 'Переключить на светлую тему' : 'Переключить на тёмную тему');
+                localStorage.setItem('theme', theme);
+            }
+        })();
+
+        /* ==================== АНИМАЦИИ ПРИ СКРОЛЛЕ ==================== */
+        (function initScrollReveal() {
+            const elements = document.querySelectorAll('.reveal');
+
+            // Если браузер не поддерживает IntersectionObserver — показываем всё сразу
+            if (!('IntersectionObserver' in window)) {
+                elements.forEach(el => el.classList.add('visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // анимируем один раз
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            elements.forEach(el => observer.observe(el));
+        })();
+
+        /* ==================== ФОРМА ОБРАТНОЙ СВЯЗИ ==================== */
+        (function initContactForm() {
+            const form = document.getElementById('contactForm');
+            const status = document.getElementById('formStatus');
+            const submitBtn = document.getElementById('submitBtn');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Валидация средствами браузера
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const data = {
+                    name: form.name.value.trim(),
+                    email: form.email.value.trim(),
+                    message: form.message.value.trim()
+                };
+
+                // Блокируем кнопку на время "отправки"
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправка...';
+                status.className = 'form-status';
+                status.textContent = '';
+
+                /*
+                 * ЗДЕСЬ подключите реальную отправку.
+                 * Примеры:
+                 *   1) fetch('/api/contact', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) })
+                 *   2) Formspree: fetch('https://formspree.io/f/XXXX', {...})
+                 *   3) EmailJS, Getform, Netlify Forms и т.п.
+                 *
+                 * Ниже — имитация успешной отправки для демонстрации.
+                 */
+                simulateSend(data)
+                    .then(() => {
+                        status.textContent = '✅ Спасибо! Ваше сообщение отправлено. Я свяжусь с вами в ближайшее время.';
+                        status.className = 'form-status success';
+                        form.reset();
+                    })
+                    .catch(() => {
+                        status.textContent = '❌ Не удалось отправить сообщение. Попробуйте позже или напишите на email.';
+                        status.className = 'form-status error';
+                    })
+                    .finally(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Отправить сообщение';
+                    });
+            });
+
+            // Демо-имитация сетевого запроса
+            function simulateSend(data) {
+                return new Promise((resolve, reject) => {
+                    console.log('Отправка данных:', data);
+                    setTimeout(() => {
+                        // Имитируем успех в 95% случаев
+                        Math.random() > 0.05 ? resolve() : reject();
+                    }, 1200);
+                });
+            }
+        })();
+    </script>
 
 </body>
 </html>
